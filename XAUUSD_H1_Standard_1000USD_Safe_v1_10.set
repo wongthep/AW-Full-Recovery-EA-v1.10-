@@ -1,0 +1,67 @@
+; Full Recovery Grid EA v1.10 Stability Pack
+; Profile: XAUUSD H1 Standard 1000 USD Safe
+; Account idea: 1000 USD standard account
+; Recommended chart: XAUUSD,H1
+; Tester mode: Every tick based on real ticks
+; Risk style: Conservative recovery / low lot / limited levels
+; Warning: XAUUSD is high-volatility. Demo forward test before real money.
+
+; ====== 1. ENTRY & UTILITY MODE ======
+; 0=MODE_STANDALONE, 1=MODE_UTILITY_MANUAL, 2=MODE_UTILITY_AUTO
+InpEntryMode=0
+InpTargetMagicNumber=123456
+InpBB_Period=20
+InpBB_Deviation=2.5
+InpInitialRSI_Period=14
+InpInitialRSI_OS=26.0
+InpInitialRSI_OB=74.0
+InpFirstLotSize=0.01
+InpInitialTPPoints=800
+
+; ====== 2. RECOVERY GRID MATRIX ======
+InpPartToCloseRatio=6.0
+InpVolumeMultiplier=1.12
+InpLotMultiplier=1.08
+InpTPPointsPartial=900
+
+; ====== 3. DYNAMIC STEP ======
+; PERIOD_H1 = 16385
+InpATRTimeframe=16385
+InpATRLength=14
+InpATRDivider=2.2
+InpStepMultiplier=1.45
+
+; ====== 4. TREND FILTER MODULE ======
+; 0=FILTER_OFF, 1=FILTER_CANDLE, 2=FILTER_RSI
+InpFilterMode=2
+InpFilterTimeframe=16385
+InpRecoveryRSI_Peri=14
+InpRecoveryRSI_OS=24.0
+InpRecoveryRSI_OB=76.0
+
+; ====== 5. SAFETY & MAX LEVELS ======
+InpMaxRecoveryLevels=4
+; 0 = use dynamic ATR step level 0, otherwise fixed hedge trigger points
+InpHedgeTriggerPoints=0
+; 0=ACTION_FREEZE_GRID, 1=ACTION_HARD_CUT_ALL
+InpMaxLevelAct=0
+InpEmergencyMarginLevel=150.0
+InpBasketTPMoney=8.0
+InpMaxSpreadPoints=80
+
+; ====== 6. DASHBOARD ======
+InpShowDashboard=true
+InpDashboardRefreshSeconds=1
+InpDashboardFontSize=11
+InpDashboardTitleFontSize=14
+InpDashboardX=10
+InpDashboardY=18
+InpDashboardLineHeight=18
+InpDashboardPanelWidth=470
+InpDashboardPanelHeight=790
+
+; ====== 7. WEB DASHBOARD ======
+WebDashboard_Enable=true
+WebDashboard_Url=http://127.0.0.1:8787/api/telemetry
+WebDashboard_Token=spider-local-token
+WebDashboard_IntervalSec=1
